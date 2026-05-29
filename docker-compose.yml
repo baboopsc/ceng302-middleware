@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  middleware:
+    build: ./middleware
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./middleware:/usr/src/app
+      - /usr/src/app/node_modules
+
+  generator:
+    build: ./generator
+    depends_on:
+      - middleware
+    environment:
+      - MIDDLEWARE_URL=http://middleware:3000/logs
